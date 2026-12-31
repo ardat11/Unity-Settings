@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 using UnityEngine.UI;
 using System.Collections.Generic;
@@ -23,6 +22,13 @@ namespace ardat11_Settings
 
         private void Awake()
         {
+            if (panels == null || tabButtons == null || panels.Count == 0 ||
+                panels.Count != tabButtons.Count || panels.Contains(null) || tabButtons.Contains(null))
+            {
+                Debug.LogWarning("Assign one panel and button per settings tab.", this);
+                enabled = false;
+                return;
+            }
             Init();
         }
 
@@ -45,7 +51,7 @@ namespace ardat11_Settings
 
         public void OpenTab(int index)
         {
-            if (index == selectedIndex) return;
+            if (!isActiveAndEnabled || !SettingsValues.ValidIndex(index, panels.Count) || index == selectedIndex) return;
 
             panels[selectedIndex].SetGroupActive(false);
             UpdateButtonColor(tabButtons[selectedIndex], deselectedColor);

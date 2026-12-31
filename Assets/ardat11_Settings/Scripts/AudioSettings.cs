@@ -49,8 +49,8 @@ namespace ardat11_Settings
 
         private void SetVolume(string parameterName, float sliderValue, TextMeshProUGUI text)
         {
-            float dB = Mathf.Log10(Mathf.Max(0.0001f, sliderValue)) * 20;
-            mainMixer.SetFloat(parameterName, dB);
+            sliderValue = SettingsValues.Volume(sliderValue);
+            if (mainMixer != null) mainMixer.SetFloat(parameterName, SettingsValues.Decibels(sliderValue));
             PlayerPrefs.SetFloat(parameterName, sliderValue);
 
             if (text != null) text.text = Mathf.RoundToInt(sliderValue * 100) + "%";
@@ -59,7 +59,7 @@ namespace ardat11_Settings
         private void LoadVolume(string parameterName, Slider slider, TextMeshProUGUI text)
         {
             float savedVal = PlayerPrefs.GetFloat(parameterName, 0.75f);
-            slider.value = savedVal;
+            if (slider != null) slider.SetValueWithoutNotify(SettingsValues.Volume(savedVal));
             SetVolume(parameterName, savedVal, text);
         }
     }

@@ -1,8 +1,8 @@
-using UnityEngine;
-using TMPro;
-using UnityEngine.UI;
 using System.Collections.Generic;
 using System.Linq;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
 
 namespace ardat11_Settings
 {
@@ -14,78 +14,72 @@ namespace ardat11_Settings
         public Toggle vsyncToggle;
         public Toggle fullscreenToggle;
         public TMP_Dropdown qualityDropdown;
-    
-        private Resolution[] allResolutions;
-        private List<Resolution> uniqueResolutions = new List<Resolution>();
-        private List<RefreshRate> currentResRefreshRates = new List<RefreshRate>();
-    
-        void Start()
+
+        private readonly List<Resolution> sizes = new List<Resolution>();
+        private readonly List<RefreshRate> rates = new List<RefreshRate>();
+        private Resolution[] modes;
+        private int rateSource = -1;
+
+        private void Start()
         {
-            allResolutions = Screen.resolutions;
-            
-            // Mevcut ayarları UI'ya yansıt
-            fullscreenToggle.isOn = Screen.fullScreen;
-            vsyncToggle.isOn = QualitySettings.vSyncCount > 0;
-            qualityDropdown.value = QualitySettings.GetQualityLevel();
-    
-            SetupUniqueResolutions();
-        }
-    
-        void SetupUniqueResolutions()
-        {
-            resDropdown.ClearOptions();
-            var distinctRes = allResolutions
-                .GroupBy(r => new { r.width, r.height })
-                .Select(g => g.First())
-                .OrderByDescending(r => r.width).ToList();
-    
-            List<string> options = new List<string>();
-            int currentResIndex = 0;
-            for (int i = 0; i < distinctRes.Count; i++)
+            if (fullscreenToggle != null) fullscreenToggle.SetIsOnWithoutNotify(Screen.fullScreen);
+            if (vsyncToggle != null) vsyncToggle.SetIsOnWithoutNotify(QualitySettings.vSyncCount > 0);
+            if (qualityDropdown != null)
             {
-                uniqueResolutions.Add(distinctRes[i]);
-                options.Add($"{distinctRes[i].width} x {distinctRes[i].height}");
-                if (distinctRes[i].width == Screen.width && distinctRes[i].height == Screen.height) currentResIndex = i;
+                qualityDropdown.ClearOptions();
+                qualityDropdown.AddOptions(QualitySettings.names.ToList());
+                qualityDropdown.SetValueWithoutNotify(QualitySettings.GetQualityLevel());
             }
-            resDropdown.AddOptions(options);
-            resDropdown.value = currentResIndex;
-            resDropdown.RefreshShownValue();
-            UpdateRefreshRateList(currentResIndex);
+            if (resDropdown == null || hzDropdown == null) return;
+
+            modes = Screen.resolutions;
+            sizes.AddRange(modes.GroupBy(r => (r.width, r.height)).Select(g => g.First())
+                .OrderByDescending(r => r.width).ThenByDescending(r => r.height));
+            resDropdown.ClearOptions();
+            resDropdown.interactable = sizes.Count > 0;
+            resDropdown.AddOptions(sizes.ConvertAll(r => $"{r.width} x {r.height}"));
+            int selected = sizes.FindIndex(r => r.width == Screen.width && r.height == Screen.height);
+            if (selected < 0 && sizes.Count > 0) selected = 0;
+            if (selected >= 0) resDropdown.SetValueWithoutNotify(selected);
+            UpdateRefreshRateList(selected);
         }
-    
+
         public void UpdateRefreshRateList(int resIndex)
         {
+            if (hzDropdown == null) return;
+            double preferred = SettingsValues.ValidIndex(hzDropdown.value, rates.Count)
+                ? rates[hzDropdown.value].value : Screen.currentResolution.refreshRateRatio.value;
+            rateSource = -1;
+            rates.Clear();
             hzDropdown.ClearOptions();
-            currentResRefreshRates.Clear();
-            Resolution selectedRes = uniqueResolutions[resIndex];
-            var rates = allResolutions
-                .Where(r => r.width == selectedRes.width && r.height == selectedRes.height)
-                .Select(r => r.refreshRateRatio)
-                .GroupBy(r => Mathf.RoundToInt((float)r.value))
-                .Select(g => g.First()).OrderByDescending(r => r.value).ToList();
-    
-            List<string> options = new List<string>();
-            foreach (var rate in rates)
-            {
-                currentResRefreshRates.Add(rate);
-                options.Add($"{Mathf.RoundToInt((float)rate.value)} Hz");
-            }
-            hzDropdown.AddOptions(options);
-            hzDropdown.RefreshShownValue();
+            hzDropdown.interactable = false;
+            if (!SettingsValues.ValidIndex(resIndex, sizes.Count)) return;
+
+            var size = sizes[resIndex];
+            rates.AddRange(modes.Where(r => r.width == size.width && r.height == size.height)
+                .Select(r => r.refreshRateRatio).Where(r => r.denominator != 0 && r.numerator != 0)
+                .GroupBy(r => r.value).Select(g => g.First()).OrderByDescending(r => r.value));
+            if (rates.Count == 0) return;
+
+            rateSource = resIndex;
+            hzDropdown.AddOptions(rates.ConvertAll(rate => $"{rate.value:0.###} Hz"));
+            hzDropdown.SetValueWithoutNotify(SettingsValues.ClosestRate(rates.ConvertAll(r => r.value), preferred));
+            hzDropdown.interactable = true;
         }
-    
+
         public void ApplySettings()
         {
-            Resolution res = uniqueResolutions[resDropdown.value];
-            RefreshRate hz = currentResRefreshRates[hzDropdown.value];
-        
-            // bool yerine FullScreenMode enum'ı kullanıyoruz
-            FullScreenMode mode = fullscreenToggle.isOn ? FullScreenMode.ExclusiveFullScreen : FullScreenMode.Windowed;
-    
-            Screen.SetResolution(res.width, res.height, mode, hz);
-        
-            QualitySettings.vSyncCount = vsyncToggle.isOn ? 1 : 0;
-            QualitySettings.SetQualityLevel(qualityDropdown.value);
+            if (qualityDropdown != null && SettingsValues.ValidIndex(qualityDropdown.value, QualitySettings.names.Length))
+                QualitySettings.SetQualityLevel(qualityDropdown.value);
+            if (vsyncToggle != null) QualitySettings.vSyncCount = vsyncToggle.isOn ? 1 : 0;
+
+            if (resDropdown == null || hzDropdown == null || fullscreenToggle == null ||
+                resDropdown.value != rateSource || !SettingsValues.ValidIndex(rateSource, sizes.Count) ||
+                !SettingsValues.ValidIndex(hzDropdown.value, rates.Count)) return;
+
+            var size = sizes[rateSource];
+            var mode = fullscreenToggle.isOn ? FullScreenMode.ExclusiveFullScreen : FullScreenMode.Windowed;
+            Screen.SetResolution(size.width, size.height, mode, rates[hzDropdown.value]);
         }
     }
 }

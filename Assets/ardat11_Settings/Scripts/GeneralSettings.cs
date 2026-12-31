@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using ardat11_Localization;
 using UnityEngine;
 using TMPro;
@@ -28,10 +27,9 @@ namespace ardat11_Settings
         private GameObject sensitivityGroup;
 
         [SerializeField] private Slider sensitivitySlider;
-        [SerializeField] private TextMeshProUGUI sensValueText; // Yeni: Hassasiyet metni
+        [SerializeField] private TextMeshProUGUI sensValueText;
 
-        private List<string> availableLanguages = new List<string>();
-        private int languageIndex;
+        private const string LanguageKey = "ardat11.Settings.Language";
 
         private void OnValidate()
         {
@@ -42,7 +40,22 @@ namespace ardat11_Settings
 
         private void Awake()
         {
-            if (useLocalization) InitLanguageList();
+            if (!useLocalization) return;
+            var selected = SettingsValues.SelectLanguage(LocalizationManager.GetAvailableLanguages(),
+                PlayerPrefs.GetString(LanguageKey, ""), LocalizationManager.CurrentLanguage);
+            if (selected != null) LocalizationManager.CurrentLanguage = selected;
+        }
+
+        private void OnEnable()
+        {
+            if (!useLocalization) return;
+            LocalizationManager.OnLanguageChanged += UpdateLanguageText;
+            UpdateLanguageText();
+        }
+
+        private void OnDisable()
+        {
+            LocalizationManager.OnLanguageChanged -= UpdateLanguageText;
         }
 
         void Start()
@@ -52,8 +65,9 @@ namespace ardat11_Settings
             {
                 if (mainCamera == null) mainCamera = Camera.main;
                 float savedFOV = PlayerPrefs.GetFloat("PlayerFOV", 60f);
-                fovSlider.value = savedFOV;
-                mainCamera.fieldOfView = savedFOV;
+                savedFOV = Mathf.Clamp(savedFOV, 1f, 179f);
+                if (fovSlider != null) fovSlider.SetValueWithoutNotify(savedFOV);
+                if (mainCamera != null) mainCamera.fieldOfView = savedFOV;
                 UpdateFOVText(savedFOV);
             }
 
@@ -61,43 +75,35 @@ namespace ardat11_Settings
             if (useSensitivity)
             {
                 float savedSens = PlayerPrefs.GetFloat("MouseSensitivity", 1.000f);
-                sensitivitySlider.value = savedSens;
+                if (sensitivitySlider != null) sensitivitySlider.SetValueWithoutNotify(savedSens);
                 UpdateSensText(savedSens);
             }
         }
 
         // --- Localization ---
-        private void InitLanguageList()
-        {
-            availableLanguages = LocalizationManager.GetAvailableLanguages();
-            SetLanguageIndex(1);
-        }
-
         public void ChangeLanguageIndex(int change)
         {
             if (!useLocalization) return;
-            SetLanguageIndex(languageIndex + change);
-        }
-
-        private void SetLanguageIndex(int index)
-        {
-            int count = availableLanguages.Count;
-            if (count == 0) return;
-            languageIndex = (index % count + count) % count;
-            LocalizationManager.CurrentLanguage = availableLanguages[languageIndex];
-            UpdateLanguageText();
+            string code = SettingsValues.CycleLanguage(LocalizationManager.GetAvailableLanguages(),
+                LocalizationManager.CurrentLanguage, change);
+            if (code == null) return;
+            PlayerPrefs.SetString(LanguageKey, code);
+            LocalizationManager.CurrentLanguage = code;
         }
 
         private void UpdateLanguageText()
         {
-            if (languageText != null)
-                languageText.text = LocalizationManager.Localize(availableLanguages[languageIndex]);
+            if (languageText == null) return;
+            string code = LocalizationManager.CurrentLanguage;
+            string label = LocalizationManager.Localize(code);
+            languageText.text = label == $"MISSING_{code}" ? code : label;
         }
 
         // --- FOV ---
         public void SetFOV(float value)
         {
             if (!useFOV) return;
+            value = Mathf.Clamp(value, 1f, 179f);
             if (mainCamera != null) mainCamera.fieldOfView = value;
             PlayerPrefs.SetFloat("PlayerFOV", value);
             UpdateFOVText(value);

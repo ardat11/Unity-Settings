@@ -1,0 +1,6 @@
+{
+    "name": "Ardat11.Settings.Tests",
+    "references": ["Ardat11.Settings.Core", "Ardat11.Localization.Core"],
+    "includePlatforms": ["Editor"],
+    "optionalUnityReferences": ["TestAssemblies"]
+}

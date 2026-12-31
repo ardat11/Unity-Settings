@@ -201,7 +201,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 44b67816dddbdbf40ac62554ba8dc8eb, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::AudioSettings
+  m_EditorClassIdentifier: Assembly-CSharp::ardat11_Settings.AudioSettings
   useMaster: 1
   useMusic: 1
   useSFX: 1
@@ -458,7 +458,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0d393278fe085824eae5a78e146ee7d9, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GeneralSettings
+  m_EditorClassIdentifier: Assembly-CSharp::ardat11_Settings.GeneralSettings
   useLocalization: 1
   useFOV: 1
   useSensitivity: 1
@@ -1989,7 +1989,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 7447657617258564423}
-        m_TargetAssemblyTypeName: GeneralSettings, Assembly-CSharp
+        m_TargetAssemblyTypeName: ardat11_Settings.GeneralSettings, Assembly-CSharp
         m_MethodName: SetSensitivity
         m_Mode: 0
         m_Arguments:
@@ -2889,7 +2889,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 164e13b5ace7e3c4ea864f54cf589133, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Settings_TabManager
+  m_EditorClassIdentifier: Assembly-CSharp::ardat11_Settings.Settings_TabManager
   selectedColor: {r: 1, g: 1, b: 1, a: 1}
   deselectedColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
   panels:
@@ -3352,7 +3352,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a86a39d082f79fa4aa838f643fb97401, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::VideoSettings
+  m_EditorClassIdentifier: Assembly-CSharp::ardat11_Settings.VideoSettings
   resDropdown: {fileID: 1772520194580012496}
   hzDropdown: {fileID: 4244190675822265124}
   vsyncToggle: {fileID: 3483169918181237560}
@@ -3461,7 +3461,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 814397269277125153}
-        m_TargetAssemblyTypeName: AudioSettings, Assembly-CSharp
+        m_TargetAssemblyTypeName: ardat11_Settings.AudioSettings, Assembly-CSharp
         m_MethodName: SetMasterVol
         m_Mode: 0
         m_Arguments:
@@ -4639,7 +4639,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 4745832197426965520}
-        m_TargetAssemblyTypeName: VideoSettings, Assembly-CSharp
+        m_TargetAssemblyTypeName: ardat11_Settings.VideoSettings, Assembly-CSharp
         m_MethodName: UpdateRefreshRateList
         m_Mode: 0
         m_Arguments:
@@ -4742,7 +4742,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 814397269277125153}
-        m_TargetAssemblyTypeName: AudioSettings, Assembly-CSharp
+        m_TargetAssemblyTypeName: ardat11_Settings.AudioSettings, Assembly-CSharp
         m_MethodName: SetSFXVol
         m_Mode: 0
         m_Arguments:
@@ -4836,15 +4836,15 @@ MonoBehaviour:
   m_FillRect: {fileID: 3066561444844511561}
   m_HandleRect: {fileID: 8979884174610893600}
   m_Direction: 0
-  m_MinValue: 0
-  m_MaxValue: 180
+  m_MinValue: 1
+  m_MaxValue: 179
   m_WholeNumbers: 0
   m_Value: 0
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 7447657617258564423}
-        m_TargetAssemblyTypeName: GeneralSettings, Assembly-CSharp
+        m_TargetAssemblyTypeName: ardat11_Settings.GeneralSettings, Assembly-CSharp
         m_MethodName: SetFOV
         m_Mode: 0
         m_Arguments:
@@ -6077,7 +6077,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 7447657617258564423}
-        m_TargetAssemblyTypeName: GeneralSettings, Assembly-CSharp
+        m_TargetAssemblyTypeName: ardat11_Settings.GeneralSettings, Assembly-CSharp
         m_MethodName: ChangeLanguageIndex
         m_Mode: 3
         m_Arguments:
@@ -6421,7 +6421,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 7447657617258564423}
-        m_TargetAssemblyTypeName: GeneralSettings, Assembly-CSharp
+        m_TargetAssemblyTypeName: ardat11_Settings.GeneralSettings, Assembly-CSharp
         m_MethodName: ChangeLanguageIndex
         m_Mode: 3
         m_Arguments:
@@ -7743,7 +7743,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 814397269277125153}
-        m_TargetAssemblyTypeName: AudioSettings, Assembly-CSharp
+        m_TargetAssemblyTypeName: ardat11_Settings.AudioSettings, Assembly-CSharp
         m_MethodName: SetMusicVol
         m_Mode: 0
         m_Arguments:
@@ -8341,7 +8341,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2200002094014060414, guid: 04bddd71eb86a2c408f312c5278b0b3a, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: Settings_TabManager, Assembly-CSharp
+      value: ardat11_Settings.Settings_TabManager, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 2200002094014060414, guid: 04bddd71eb86a2c408f312c5278b0b3a, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
@@ -9572,7 +9572,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2200002094014060414, guid: 04bddd71eb86a2c408f312c5278b0b3a, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: VideoSettings, Assembly-CSharp
+      value: ardat11_Settings.VideoSettings, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 2200002094014060414, guid: 04bddd71eb86a2c408f312c5278b0b3a, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
@@ -9710,7 +9710,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2200002094014060414, guid: 04bddd71eb86a2c408f312c5278b0b3a, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: Settings_TabManager, Assembly-CSharp
+      value: ardat11_Settings.Settings_TabManager, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 2200002094014060414, guid: 04bddd71eb86a2c408f312c5278b0b3a, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_IntArgument
@@ -9863,7 +9863,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2200002094014060414, guid: 04bddd71eb86a2c408f312c5278b0b3a, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: Settings_TabManager, Assembly-CSharp
+      value: ardat11_Settings.Settings_TabManager, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 2200002094014060414, guid: 04bddd71eb86a2c408f312c5278b0b3a, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_IntArgument
@@ -10016,7 +10016,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2200002094014060414, guid: 04bddd71eb86a2c408f312c5278b0b3a, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: Settings_TabManager, Assembly-CSharp
+      value: ardat11_Settings.Settings_TabManager, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 2200002094014060414, guid: 04bddd71eb86a2c408f312c5278b0b3a, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_IntArgument
@@ -10453,7 +10453,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7543087475518000272, guid: 1cc0285b9ea89df458fbedf2437586bb, type: 3}
       propertyPath: m_text
-      value: Resolution
+      value: Refresh Rate
       objectReference: {fileID: 0}
     - target: {fileID: 7543087475518000272, guid: 1cc0285b9ea89df458fbedf2437586bb, type: 3}
       propertyPath: m_fontSize
@@ -10469,7 +10469,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8887405565574190660, guid: 1cc0285b9ea89df458fbedf2437586bb, type: 3}
       propertyPath: localizationKey
-      value: settings.resolution
+      value: settings.refreshrate
       objectReference: {fileID: 0}
     - target: {fileID: 9010089167943140892, guid: 1cc0285b9ea89df458fbedf2437586bb, type: 3}
       propertyPath: m_Name
