@@ -1,5 +1,7 @@
 # Unity Advanced Settings Menu Asset
 
+[![Tests](https://github.com/ardat11/Unity-Settings/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ardat11/Unity-Settings/actions/workflows/ci.yml)
+
 A modular, high-performance, and developer-friendly **Settings Menu System** for Unity. This asset provides a comprehensive solution for Video, Audio, and General settings with a focus on mathematical accuracy and clean code principles.
 
 ## 🚀 Key Features
@@ -61,3 +63,11 @@ With Unity Test Framework installed, add `com.ardat11.settings` to the top-level
 This project is licensed under the MIT License - feel free to use it in your personal or commercial projects.
 
 ---
+
+## Continuous integration and releases
+
+Every branch push and pull request runs the Unity-independent NUnit tests on .NET 8 and checks the UPM archive. Run the Unity Test Runner separately for engine and scene behaviour.
+
+Use stable Semantic Versioning. Increment PATCH for compatible fixes, MINOR for compatible features and MAJOR for breaking changes. Commit the new version in `package.json`, then push the matching tag (for example, `v1.2.3`). Only a passing tag build publishes a GitHub Release with generated notes and an installable `.tgz` file. To pin a Git installation, append the published tag as `#v1.2.3` to the package URL.
+
+Keep the Localization checkout revision in the workflow in sync with the installation URL and the dependency version in `package.json`.

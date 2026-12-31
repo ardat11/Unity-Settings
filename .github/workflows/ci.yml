@@ -1,0 +1,68 @@
+name: Test and release
+
+on:
+  push:
+    branches: ['**']
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Validate UPM manifest and version
+        run: python3 .github/ci/validate.py
+      - name: Check out the Localization revision used by the menu
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ardat11/Unity-Localization
+          ref: a4d7f42b0ef46530124c8b94a3b7187fc9e6cdb1
+          path: .localization
+          persist-credentials: false
+      - name: Check Localization dependency
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          required = json.loads(Path("package.json").read_text())["dependencies"]["com.ardat11.localization"]
+          actual = json.loads(Path(".localization/package.json").read_text())["version"]
+          if required != actual:
+              raise SystemExit(f"Expected Localization {required}, got {actual}")
+          PY
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: '8.0.x'
+      - name: Run NUnit core tests
+        run: dotnet test .github/ci/CoreTests.csproj -c Release -- RunConfiguration.TreatNoTestsAsError=true
+      - name: Verify release contents
+        run: |
+          git archive --format=tar.gz --prefix=package/ -o "$RUNNER_TEMP/package.tgz" HEAD -- package.json package.json.meta README.md README.md.meta LICENSE LICENSE.meta Assets Assets.meta Samples~
+          tar -tzf "$RUNNER_TEMP/package.tgz"
+
+  release:
+    needs: test
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Publish versioned UPM archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          archive="com.ardat11.settings-${TAG#v}.tgz"
+          git archive --format=tar.gz --prefix=package/ -o "$archive" HEAD -- package.json package.json.meta README.md README.md.meta LICENSE LICENSE.meta Assets Assets.meta Samples~
+          gh release create "$TAG" "$archive" --verify-tag --generate-notes --title "$TAG"
