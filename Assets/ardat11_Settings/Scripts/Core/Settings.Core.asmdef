@@ -1,1 +1,4 @@
-{"name":"Ardat11.Settings.Core"}
+{
+  "name": "Ardat11.Settings.Core",
+  "noEngineReferences": true
+}

@@ -1,0 +1,28 @@
+{
+  "name": "com.ardat11.settings",
+  "version": "1.0.0",
+  "displayName": "Arda Settings",
+  "description": "Video, audio and gameplay settings with a localized menu for Unity UI.",
+  "unity": "6000.0",
+  "license": "MIT",
+  "author": {
+    "name": "Arda Tanrıverdi",
+    "url": "https://github.com/ardat11"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ardat11/Unity-Settings.git"
+  },
+  "dependencies": {
+    "com.ardat11.localization": "1.0.0",
+    "com.unity.ugui": "2.0.0",
+    "com.unity.modules.audio": "1.0.0"
+  },
+  "samples": [
+    {
+      "displayName": "Settings Menu",
+      "description": "Settings canvas, audio mixer and six-language translation data.",
+      "path": "Samples~/SettingsMenu"
+    }
+  ]
+}

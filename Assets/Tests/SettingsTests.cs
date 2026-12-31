@@ -65,9 +65,14 @@ public class SettingsTests
     [Test]
     public void EveryCanvasLabelResolvesInEachBundledLanguage()
     {
-        const string root = "Assets/ardat11_Settings/";
-        string csv = File.ReadAllText(root + "ardat11_Localization/Resources/LocalizationData.txt");
-        string prefab = File.ReadAllText(root + "Prefabs/SettingsCanvas.prefab");
+#if UNITY_EDITOR
+        string package = UnityEditor.PackageManager.PackageInfo.FindForAssembly(typeof(SettingsTests).Assembly).resolvedPath;
+#else
+        string package = Directory.GetCurrentDirectory();
+#endif
+        string root = Path.Combine(package, "Samples~", "SettingsMenu");
+        string csv = File.ReadAllText(Path.Combine(root, "Resources", "LocalizationData.txt"));
+        string prefab = File.ReadAllText(Path.Combine(root, "Prefabs", "SettingsCanvas.prefab"));
         var keys = Regex.Matches(prefab, @"propertyPath: localizationKey\s+value: (\S+)")
             .Cast<Match>().Select(m => m.Groups[1].Value).ToList();
         CollectionAssert.Contains(keys, "settings.refreshrate");

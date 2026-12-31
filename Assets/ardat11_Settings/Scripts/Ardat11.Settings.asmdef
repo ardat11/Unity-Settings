@@ -1,0 +1,9 @@
+{
+  "name": "Ardat11.Settings",
+  "references": [
+    "Ardat11.Settings.Core",
+    "Ardat11.Localization",
+    "Unity.TextMeshPro",
+    "UnityEngine.UI"
+  ]
+}

@@ -28,19 +28,34 @@ A modular, high-performance, and developer-friendly **Settings Menu System** for
 - **Equivalence Relations:** Grouping system resolutions by dimensions while preserving unique hardware refresh rates.
 - **Robust Modulo Arithmetic:** Used $(index \pmod n + n) \pmod n$ logic for the language cycler to handle negative index shifts flawlessly.
 
-## 🛠️ Installation & Setup
+## Install with Unity Package Manager
 
-### Import into Unity 6
+Requires Unity 6 and Arda Localization 1.0.0. Merge both entries into the existing `dependencies` object in your project's `Packages/manifest.json`. Keep the rest of the manifest intact.
 
-1. Import [ardat11_Settings.unitypackage](Package/ardat11_Settings.unitypackage) with TextMesh Pro and Unity UI available. The package includes the localization runtime, editor tools and six-language sample. Keep only one copy of Unity-Localization and one LocalizationSettings asset. Back up custom translations before upgrading.
-2. Add `Assets/ardat11_Settings/Prefabs/SettingsCanvas.prefab` to the scene. Assign the camera for FOV or tag it MainCamera.
-3. Configure `ardat11_Localization/Resources/LocalizationSettings.asset` to change the default language. A valid preference stored under `ardat11.Settings.Language` takes priority. When syncing a sheet, remove blank separator rows and spreadsheet errors first.
+```json
+{
+  "dependencies": {
+    "com.ardat11.localization": "https://github.com/ardat11/Unity-Localization.git#a4d7f42b0ef46530124c8b94a3b7187fc9e6cdb1",
+    "com.ardat11.settings": "https://github.com/ardat11/Unity-Settings.git"
+  }
+}
+```
 
-### Working from source
+Unity resolves Git URLs at the project level. If you use the Package Manager window, install the Localization URL first and the Settings URL second. No Python step is required. For custom assembly definitions, reference `Ardat11.Settings`.
 
-Run `python Tools/restore_localization.py` from the repository root before opening the source in Unity. This restores Scripts and Editor from [Unity-Localization 4755dcd](https://github.com/ardat11/Unity-Localization/tree/4755dcd9f4be64ef328b892e03712ccc485066c4) after verifying the package checksum. It leaves the Settings prefabs and translation resources intact. For offline setup pass the matching upstream .unitypackage path as the first argument.
+### Try the menu
 
-Copy the restored Assets tree to the project root. With Unity Test Framework installed, run Ardat11.Settings.Tests in Edit Mode. The tests use the bundled canvas and translation data under Assets/ardat11_Settings.
+1. Import TMP Essential Resources if prompted. Open **Package Manager > Arda Settings > Samples** and import **Settings Menu**.
+2. In the imported sample, drag `Prefabs/SettingsCanvas.prefab` into the scene. Assign your camera or tag it MainCamera. Use the included mixer for audio and ensure the scene has an EventSystem.
+3. The sample includes six languages and works offline. Edit `Resources/LocalizationSettings.asset` to set the default language or add your own sheet URLs. Saved preferences take priority.
+
+### Upgrading
+
+Back up your translations and custom prefab changes before removing old copies of Settings and Localization from Assets. Keep only one LocalizationSettings asset and one LocalizationData file. If you already have translations, merge the sample keys into your data and keep your own configuration.
+
+## Tests
+
+With Unity Test Framework installed, add `com.ardat11.settings` to the top-level `testables` array in `Packages/manifest.json`. Run `Ardat11.Settings.Tests` in the Edit Mode tab of Test Runner.
 
 ## 📄 License
 This project is licensed under the MIT License - feel free to use it in your personal or commercial projects.

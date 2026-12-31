@@ -1,0 +1,9 @@
+{
+  "name": "Ardat11.Settings.Editor",
+  "references": [
+    "Ardat11.Settings"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ]
+}
