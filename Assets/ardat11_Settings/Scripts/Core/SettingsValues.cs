@@ -5,17 +5,27 @@ namespace ardat11_Settings
 {
     public static class SettingsValues
     {
+        private static int LanguageIndex(IList<string> codes, string value)
+        {
+            if (string.IsNullOrWhiteSpace(value)) return -1;
+            string normalized = value.Trim();
+            for (int i = 0; i < codes.Count; i++)
+                if (string.Equals(codes[i], normalized, StringComparison.OrdinalIgnoreCase)) return i;
+            return -1;
+        }
+
         public static string SelectLanguage(IList<string> codes, string saved, string current)
         {
             if (codes == null || codes.Count == 0) return null;
-            if (codes.Contains(saved)) return saved;
-            return codes.Contains(current) ? current : codes[0];
+            int index = LanguageIndex(codes, saved);
+            if (index < 0) index = LanguageIndex(codes, current);
+            return codes[Math.Max(0, index)];
         }
 
         public static string CycleLanguage(IList<string> codes, string current, int change)
         {
             if (codes == null || codes.Count == 0) return null;
-            int start = Math.Max(0, codes.IndexOf(current));
+            int start = Math.Max(0, LanguageIndex(codes, current));
             int index = (int)(((long)start + change) % codes.Count);
             return codes[index < 0 ? index + codes.Count : index];
         }

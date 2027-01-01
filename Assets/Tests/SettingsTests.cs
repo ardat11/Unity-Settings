@@ -85,4 +85,12 @@ public class SettingsTests
                 Assert.AreNotEqual("MISSING_" + key, table.Localize(key, code), code + "/" + key);
         }
     }
+
+    [Test]
+    public void SavedCodesResolveToConfiguredSpelling()
+    {
+        Assert.AreEqual("es", SettingsValues.SelectLanguage(Codes, " ES ", "tr"));
+        Assert.AreEqual("fr", SettingsValues.SelectLanguage(Codes, null, "FR"));
+        Assert.AreEqual("de", SettingsValues.CycleLanguage(Codes, " Fr ", 1));
+    }
 }
