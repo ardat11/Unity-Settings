@@ -1,6 +1,6 @@
 {
   "name": "com.ardat11.settings",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "displayName": "Arda Settings",
   "description": "Video, audio and gameplay settings with a localized menu for Unity UI.",
   "unity": "6000.0",
@@ -14,7 +14,7 @@
     "url": "https://github.com/ardat11/Unity-Settings.git"
   },
   "dependencies": {
-    "com.ardat11.localization": "1.0.0",
+    "com.ardat11.localization": "1.0.1",
     "com.unity.ugui": "2.0.0",
     "com.unity.modules.audio": "1.0.0"
   },

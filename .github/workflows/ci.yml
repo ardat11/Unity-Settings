@@ -24,7 +24,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: ardat11/Unity-Localization
-          ref: a4d7f42b0ef46530124c8b94a3b7187fc9e6cdb1
+          ref: 9a762dfa9999b560c6125e6595b603316c9045d5
           path: .localization
           persist-credentials: false
       - name: Check Localization dependency

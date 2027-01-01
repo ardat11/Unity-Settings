@@ -32,13 +32,13 @@ A modular, high-performance, and developer-friendly **Settings Menu System** for
 
 ## Install with Unity Package Manager
 
-Requires Unity 6 and Arda Localization 1.0.0. Merge both entries into the existing `dependencies` object in your project's `Packages/manifest.json`. Keep the rest of the manifest intact.
+Requires Unity 6 and Arda Localization 1.0.1. Merge both entries into the existing `dependencies` object in your project's `Packages/manifest.json`. Keep the rest of the manifest intact.
 
 ```json
 {
   "dependencies": {
-    "com.ardat11.localization": "https://github.com/ardat11/Unity-Localization.git#a4d7f42b0ef46530124c8b94a3b7187fc9e6cdb1",
-    "com.ardat11.settings": "https://github.com/ardat11/Unity-Settings.git"
+    "com.ardat11.localization": "https://github.com/ardat11/Unity-Localization.git#9a762dfa9999b560c6125e6595b603316c9045d5",
+    "com.ardat11.settings": "https://github.com/ardat11/Unity-Settings.git#v1.0.1"
   }
 }
 ```
